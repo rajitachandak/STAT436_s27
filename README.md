@@ -1,7 +1,7 @@
 
 ## Handouts
 
-- [Workspace Setup](https://krisrs1128.github.io/data_visualization_notes/notes/00-workspace_setup.html)
+- [Workspace Setup](https://rajitachandak.github.io/STAT436_s27/00-workspace_setup.html)
 - [Graphical Encoding](https://krisrs1128.github.io/data_visualization_notes/notes/01-graphical_encoding.html)
 - [Data Management](https://krisrs1128.github.io/data_visualization_notes/notes/02-data_management.html)
 - [Multiview Composition and Information Density](https://krisrs1128.github.io/data_visualization_notes/notes/03-small_multiples.html)
