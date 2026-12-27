@@ -22,7 +22,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -100,20 +100,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Kris Sankaran </p>
+             <p>Rajita Chandak </p>
           </div>
   </div>
-    
+
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">September 1, 2026</p>
+      <p class="date">January 18, 2027</p>
     </div>
   </div>
-  
-    
+
+
   </div>
-  
+
 
 
 </header>
@@ -125,10 +125,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>Navigate a modern code editor.</li>
 <li>Use quarto notebooks to combine code, visualizations, and commentary.</li>
-<li>Run the pi coding agent to create a ggplot2 visualization.</li>
 <li>Check that your code notebooks are formatted properly for submission.</li>
 </ul>
-<p>Before we get started, please make sure to the install quarto and pi. The instructions below describe how to do this for different operating systems.</p></li>
+<p>Before we get started, please make sure to the install quarto. The instructions below describe how to do this for different operating systems.</p></li>
 </ol>
 <section id="code-editors" class="level2">
 <h2 class="anchored" data-anchor-id="code-editors">Code Editors</h2>
@@ -138,7 +137,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/excel_plot.mp4"></video></div>
 <p>With the coded version,</p>
 <div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/vscode_plot.mp4"></video></div></li>
-<li><p>Since programming is all done by editing text files, it helps to have efficient ways to navigate, type in, and monitoring changes to text files. This is what modern code editors support. This note describes vscode, but Rstudio and positron are similar (and I’m happy to go over that one-on-one).</p></li>
+<li><p>Since programming is all done by editing text files, it helps to have efficient ways to navigate, type in, and monitoring changes to text files. This is what modern code editors support. This note describes vscode, but Rstudio is similar (and I’m happy to go over that one-on-one).</p></li>
 <li><p>To open an existing folder, go to “File &gt; Open Folder.” This will make the editor aware of all the files in that folder.</p>
 <div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/opening_folder.mp4"></video></div>
 <p>You can navigate all the files in a project using the stack-of-paper icon at the top left of the editor. If you have directories, clicking on them will expand all the files within. You can also create new files and directories by right-clicking in this space</p></li>
@@ -247,7 +246,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 ✔ forcats   1.0.1     ✔ stringr   1.6.0
 ✔ ggplot2   4.0.3     ✔ tibble    3.3.1
 ✔ lubridate 1.9.5     ✔ tidyr     1.3.2
-✔ purrr     1.2.2     
+✔ purrr     1.2.2
 ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
 ✖ dplyr::filter() masks stats::filter()
 ✖ dplyr::lag()    masks stats::lag()
@@ -269,22 +268,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>A common pitfall is that if you move the rendered HTML document outside its original folder, the figures won’t render. For example, if we move the previous document to a new folder, we’ll see this.</p>
 <div class="quarto-video"><video id="video_shortcode_videojs_video11" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/not_self_contained.mp4"></video></div></li>
 <li><p>To fix this, add <code>self-contained: true</code> to the file header. This embeds all images and styling embedded directly in the HTML.</p></li>
-</ol>
-</section>
-<section id="agentic-coding" class="level2">
-<h2 class="anchored" data-anchor-id="agentic-coding">Agentic Coding</h2>
-<ol start="18" type="1">
-<li><p>Coding agents are programs that you call from your command line that can edit and run other programs. Unlike typing prompts into a web interface, they can draw on more context and run checks locally on your machine.</p></li>
-<li><p>These tools can help with visualization, especially if you think carefully through what you are trying to accomplish, have built a working vocabulary for technical concepts, and can review the intermediate output critically.</p></li>
-<li><p>In this class, I’ll ask you to use the pi agent for all the work you submit. This gives everyone access to the same models, which keeps things fair. It’s also open source and works with with many underlying models. The best models will keep changing, and a single platform that interfaces with all of them will make sure that your skills remain relevant.</p></li>
-<li><p>You can run pi from the terminal. In the recording below, I’ve use a free model to add a new histogram of random numbers. Notice how I used the <code>@</code> symbol to refer to a file. This guides the model to the context that it needs. Here it specifies the file we want to edit, but it can point to anything that helps solve the task, like related files or documentation. Notice that at the start, I moved my terminal panel to the right. This isn’t actually necessary, I had just wanted to show more of the output.</p>
-<div class="quarto-video"><video id="video_shortcode_videojs_video12" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/pi_example.mp4"></video></div></li>
-<li><p>At the end of that recording, I use the <code>/export</code> command to save the session. The result is a plain HTML file I could share with anyone interested in the prompts or intermediate outputs.</p>
-<div class="quarto-video"><video id="video_shortcode_videojs_video13" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/pi_export.mp4"></video></div></li>
-<li><p>When you finish a task and want to move on to another, you can use <code>/clear</code> to clear the context from all interactions so far. This keeps earlier interactions from inadvertently influencing the next set of edits.</p></li>
-<li><p>Another important pi command is <code>/model</code>. This lets you switch between models. The example in the video above is simple enough for a free model. For slightly more complex tasks, even a very cheap model is often preferable.</p></li>
-<li><p>I will give you an OpenRouter API key with access to a a few models. Please use it for class assignments. Once you have the key, add it to pi with the steps in the video below.</p>
-<div class="quarto-video"><video id="video_shortcode_videojs_video14" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/pi_api_key.mp4"></video></div></li>
 </ol>
 </section>
 
@@ -319,7 +302,7 @@ window._ojs.runtime.interpretFromScriptTags();
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -339,11 +322,11 @@ window._ojs.runtime.interpretFromScriptTags();
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -420,7 +403,7 @@ window._ojs.runtime.interpretFromScriptTags();
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -495,7 +478,7 @@ window._ojs.runtime.interpretFromScriptTags();
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -523,7 +506,7 @@ window._ojs.runtime.interpretFromScriptTags();
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -547,7 +530,7 @@ window._ojs.runtime.interpretFromScriptTags();
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -587,7 +570,7 @@ window._ojs.runtime.interpretFromScriptTags();
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
