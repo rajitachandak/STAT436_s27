@@ -6,8 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Kris Sankaran">
-<meta name="dcterms.date" content="2026-09-01">
+<meta name="author" content="Rajita Chandak">
+<meta name="dcterms.date" content="2027-01-18">
 
 <title>Graphical Encoding</title>
 <style>
@@ -26493,14 +26493,14 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Kris Sankaran </p>
+             <p>Rajita Chandak </p>
           </div>
   </div>
     
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">September 1, 2026</p>
+      <p class="date">January 18, 2027</p>
     </div>
   </div>
   
@@ -26511,9 +26511,10 @@ window.Quarto = {
 
 </header>
 
+<p> Heavily adapted from Prof. Kris Sankaran's STAT436-f26 course notes. </p>
 
 <p>Readings: <a href="https://search.library.wisc.edu/catalog/9910211448302121">1 (Chapter 5.1 - 5.4 and 5.5.4)</a>, <a href="https://rafalab.dfci.harvard.edu/dsbook/ggplot2.html">2 (optional)</a>.</p>
-<p><a href="https://github.com/krisrs1128/data_visualization_notes/blob/main/notes/01-graphical_encoding.qmd">Code</a></p>
+
 <p>Items marked with <span class="math inline">\(^\dagger\)</span> will not be tested on exams.</p>
 <ol type="1">
 <li><p>If you are interested in data science, you’re probably already convinced that to understand something deeply it helps to measure. All the different data that we gather, the counts of different molecules in developing tissues, the spectral readouts from astronomical observatories, the likes and dislikes on a billions online videos…. these are attempts to make sense of a world that is too complicated to grasp all at once. All our advanced algorithms and statistical theories are forms of data compression, but designed for humans, not computers.</p></li>
@@ -26534,7 +26535,7 @@ window.Quarto = {
 <li><p>For example, the bar chart below shows country populations in 2000, from the gapminder dataset. The raw data are country names (categorical variable), their populations (numerical variable), and a country group giving the broader geographical region (categorical variable). The visual marks are colored rectangles. The graphical encoding is,</p>
 <ul>
 <li>Bar length <span class="math inline">\(\iff\)</span> Population size.</li>
-<li><code>y</code>-axis position <span class="math inline">\(\iff\)</span> Country name. These have been sorted, so <span class="math inline">\(y\)</span>-axisx position also encodes country rank.</li>
+<li><code>y</code>-axis position <span class="math inline">\(\iff\)</span> Country name. These have been sorted, so <span class="math inline">\(y\)</span>-axis position also encodes country rank.</li>
 <li><code>color</code> <span class="math inline">\(\iff\)</span> Country group.</li>
 </ul></li>
 </ol>
@@ -26673,7 +26674,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>You can see all the types of geoms in the <a href="https://github.com/rstudio/cheatsheets/blob/master/data-visualization-2.1.pdf">cheat sheet</a>. We will go over this more detail below.</p>
+<p>You can see all the types of geoms in the <a href="https://rstudio.github.io/cheatsheets/html/data-visualization.html">cheat sheet</a>. We will go over this more detail below.</p>
 <ol start="15" type="1">
 <li>Encodings: In ggplot2, we use <code>aes()</code> to implement the graphical encoding. <code>aes()</code> stands for aesthetic mapping, which is a synonym for graphical encoding. Analyzing the original graph, we recognize these specific encodings,</li>
 </ol>
@@ -26791,7 +26792,6 @@ window.Quarto = {
 <ol start="20" type="1">
 <li>With agentic coding, you don’t need to manually write the layers. But you must still think carefully about your encodings. Even our simple plot above involved many subtle judgments. You might get lucky with a vague prompt, but to sharpen the quality of your thinking, you should iterate on the design and experiment with alternative specifications.</li>
 </ol>
-<p>Here’s an example that built up the visualization above across several steps (<a href="https://drive.google.com/drive/folders/1DROl3TK9XpsPWdD3FMczOZbenLZQc4NE?usp=drive_link">link</a>). One caution is that this is a common dataset, and the reasoning traces show that it referred to the book used in these notes. Even then, I made two manual changes. The rate line was drawn over the points, so I switched the layer order. I then lightened it “#d4d4d4” from “gray50”.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -26803,7 +26803,7 @@ window.Quarto = {
 </div>
 <p><strong>Mosaic vgplot</strong></p>
 <ol start="21" type="1">
-<li>A similar grammar of graphics is implemented by Mosaic vgplot. One nuance is that this is done in javascript, rather than R, and requires a different data loading procedure. I’ve included the code below, but we won’t go over it. For now you can just copy and paste it for any visualization you want to make, and we’ll go over it in detail in our “Data Management” notes.</li>
+<li>A similar grammar of graphics is implemented by Mosaic vgplot. One nuance is that this is done in javascript, rather than R, and requires a different data loading procedure. I’ve included the code below, but we won’t go over it now. For now you can just copy and paste it for any visualization you want to make, and we’ll go over it in detail when we get to the “Data Management” week.</li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># save R data frames to CSV</span></span>
@@ -27054,7 +27054,7 @@ window.Quarto = {
 </div>
 </div>
 <ol start="29" type="1">
-<li><p>This seems like a lot of work for just a bar plot. But I think it’s amazing how customizable the figure is – we can give it our own sense of style. Ther eare still many things that could be interesting to experiment with, like font styles, background appearance, maybe splitting the countries into two panels.</p></li>
+<li><p>This seems like a lot of work for just a bar plot. But I think it’s amazing how customizable the figure is – we can give it our own sense of style. There are still many things that could be interesting to experiment with, like font styles, background appearance, maybe splitting the countries into two panels.</p></li>
 <li><p>In the plot above, each bar is anchored at 0. Instead, we could have each bar encode <em>two</em> continuous attributes, a left and right, along with a categorical attribute as in bar plots. This is called a <strong>segment</strong> mark. Let’s compare the minimum and maximum life expectancies within each country cluster. We’ll need to create a new <code>data.frame</code> with just the summary information. For this, we <code>group_by</code> each cluster, so that a <code>summarise</code> call finds the minimum and maximum life expectancies restricted to each cluster. We’ll discuss the <code>group_by</code> + <code>summarise</code> pattern next week.</p></li>
 </ol>
 <div class="cell">
@@ -27200,7 +27200,7 @@ window.Quarto = {
 </div>
 </div>
 <ol start="33" type="1">
-<li>All those examples were made with ggplot2. Mosaic doesn’t support segment or ribbon marks. But we can generate the analogous bar and line plots. FOr example, <code>barX</code> defines a bar mark, the <code>sort</code> option orders countries, and the remaining layers customize the annotation and scales.</li>
+<li>All those examples were made with ggplot2. Mosaic doesn’t support segment or ribbon marks. But we can generate the analogous bar and line plots. For example, <code>barX</code> defines a bar mark, the <code>sort</code> option orders countries, and the remaining layers customize the annotation and scales.</li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35" data-startfrom="800" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 799;"><span id="cb35-800"><a href="#cb35-800" aria-hidden="true" tabindex="-1"></a>vg<span class="op">.</span><span class="fu">plot</span>(</span>
@@ -27276,7 +27276,7 @@ window.Quarto = {
 <div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
-<li id="fn1"><p>If you didn’t make it to this lecture, the answer is that for both circles and bars the answer is seven. When we vote in class, the judgments are much more accurate for the bars than for the circles. Incidentally, when I’ve given this lecture to different audiences, the group that does this the best are the biologists, at one lab I went to (~ 20 people), everyone said either 7 or 8 for the bar chart.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>If you didn’t make it to this lecture, the answer is that for both circles and bars the answer is seven. When we vote in class, the judgments are much more accurate for the bars than for the circles. <a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>You’re responsible for knowing the encodings for the marks we discuss in this note, but not everything in the cheat sheet.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main>
